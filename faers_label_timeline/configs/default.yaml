@@ -1,0 +1,38 @@
+paths:
+  raw_faers: data/raw/faers
+  raw_dailymed: data/raw/dailymed
+  processed_faers: data/processed/faers_monthly
+  processed_labels: data/processed/labels_timeline
+  processed_joined: data/processed/joined
+  qc_dir: data/processed/qc
+  provenance_dir: provenance
+
+faers:
+  manifest_url: "https://api.fda.gov/download.json"
+  dataset_key: "results.drug.event.partitions"
+  min_year: 2010
+  max_year: 2025
+
+rxnav:
+  base_url: "https://rxnav.nlm.nih.gov/REST"
+  max_rps: 18
+  cache_path: "rxnav_cache.sqlite"
+  max_entries: 3
+
+dailymed:
+  base_url: "https://dailymed.nlm.nih.gov/dailymed/services/v2"
+  pagesize: 100
+  max_pages: 1000
+
+panel:
+  compute_prr: true
+  top_k_reactions: 200
+  min_reports_per_month: 1
+
+join:
+  label_anchor: "published_date"
+  bw_only: true
+
+log:
+  level: "INFO"
+  rich: true
